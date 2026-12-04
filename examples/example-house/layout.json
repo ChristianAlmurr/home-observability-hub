@@ -1,0 +1,624 @@
+{
+  "schema": 1,
+  "network": {
+    "spineY": 460,
+    "pos": {
+      "internet": [
+        60,
+        460
+      ],
+      "ont-fibre": [
+        180,
+        460
+      ],
+      "router-ax86": [
+        340,
+        460
+      ],
+      "node-ax55": [
+        700,
+        460
+      ],
+      "switch-netgear": [
+        940,
+        460
+      ],
+      "bridge-dirigera": [
+        200,
+        620
+      ],
+      "tv-sony": [
+        640,
+        660
+      ],
+      "streamer-appletv": [
+        770,
+        660
+      ],
+      "nas-ds923": [
+        940,
+        660
+      ],
+      "adapter-sabrent-25g": [
+        1080,
+        340
+      ],
+      "imac": [
+        1220,
+        340
+      ],
+      "tower-pc": [
+        1080,
+        460
+      ],
+      "dock-caldigit": [
+        1080,
+        580
+      ],
+      "laptop-work": [
+        1220,
+        580
+      ],
+      "kvm-tesmart": [
+        1340,
+        460
+      ],
+      "monitor-dell": [
+        1460,
+        400
+      ],
+      "webcam-brio": [
+        1460,
+        540
+      ],
+      "audio-scarlett": [
+        1340,
+        340
+      ],
+      "keyboard": [
+        1220,
+        220
+      ],
+      "trackpad": [
+        1340,
+        220
+      ]
+    },
+    "hull": {
+      "x": 266,
+      "y": 396,
+      "w": 510,
+      "h": 128
+    },
+    "remote": [
+      [
+        60,
+        320
+      ],
+      [
+        180,
+        320
+      ],
+      [
+        60,
+        200
+      ],
+      [
+        180,
+        200
+      ]
+    ],
+    "auto": [
+      [
+        1080,
+        720
+      ],
+      [
+        1200,
+        720
+      ],
+      [
+        1320,
+        720
+      ],
+      [
+        1440,
+        720
+      ]
+    ],
+    "shelf": {
+      "x": [
+        1080,
+        1200,
+        1320,
+        1440
+      ],
+      "y": 850,
+      "dy": 96
+    }
+  },
+  "wiring": {
+    "grid": 10,
+    "world": {
+      "w": 1520,
+      "h": 1560
+    },
+    "home": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 760
+    },
+    "zones": [
+      {
+        "id": "study",
+        "x": 20,
+        "y": 4,
+        "w": 1400,
+        "h": 750,
+        "title": "Study",
+        "note": "Desk, shelf and spares",
+        "level": 0,
+        "zones": [
+          "study"
+        ]
+      },
+      {
+        "id": "desk",
+        "x": 40,
+        "y": 40,
+        "w": 1360,
+        "h": 480,
+        "note": "On the desk",
+        "level": 1,
+        "zones": [
+          "desk"
+        ]
+      },
+      {
+        "id": "rack",
+        "x": 40,
+        "y": 520,
+        "w": 1000,
+        "h": 190,
+        "note": "Shelf by the window",
+        "level": 1,
+        "zones": [
+          "rack"
+        ]
+      },
+      {
+        "id": "media",
+        "x": 960,
+        "y": 780,
+        "w": 540,
+        "h": 240,
+        "title": "Lounge › Media wall",
+        "level": 0,
+        "zones": [
+          "lounge-tv"
+        ]
+      }
+    ],
+    "nodes": {
+      "tower-pc": {
+        "x": 60,
+        "y": 80,
+        "w": 200,
+        "rows": 2,
+        "ports": {
+          "dp": {
+            "side": "r",
+            "row": 0
+          },
+          "usb-1": {
+            "side": "r",
+            "row": 1
+          },
+          "eth": {
+            "side": "l",
+            "row": 0
+          }
+        },
+        "free": {
+          "side": "l",
+          "row": 1
+        }
+      },
+      "laptop-work": {
+        "x": 60,
+        "y": 250,
+        "w": 200,
+        "rows": 1,
+        "ports": {
+          "usbc-1": {
+            "side": "r",
+            "row": 0
+          }
+        }
+      },
+      "dock-caldigit": {
+        "x": 340,
+        "y": 230,
+        "w": 200,
+        "rows": 2,
+        "ports": {
+          "host": {
+            "side": "l",
+            "row": 0
+          },
+          "dp": {
+            "side": "r",
+            "row": 0
+          },
+          "usba-1": {
+            "side": "r",
+            "row": 1
+          },
+          "eth": {
+            "side": "l",
+            "row": 1
+          }
+        }
+      },
+      "kvm-tesmart": {
+        "x": 660,
+        "y": 80,
+        "w": 260,
+        "rows": 10,
+        "ports": {
+          "pc1-dp": {
+            "side": "l",
+            "row": 0
+          },
+          "pc1-usb": {
+            "side": "l",
+            "row": 1
+          },
+          "pc2-dp": {
+            "side": "l",
+            "row": 7
+          },
+          "pc2-usb": {
+            "side": "l",
+            "row": 8
+          },
+          "out": {
+            "side": "r",
+            "row": 0
+          },
+          "usb-1": {
+            "side": "r",
+            "row": 4
+          }
+        },
+        "free": {
+          "side": "r",
+          "row": 8
+        }
+      },
+      "monitor-dell": {
+        "x": 1120,
+        "y": 80,
+        "w": 240,
+        "rows": 1,
+        "ports": {
+          "dp-in": {
+            "side": "l",
+            "row": 0
+          }
+        },
+        "free": {
+          "side": "r",
+          "row": 0
+        }
+      },
+      "webcam-brio": {
+        "x": 1120,
+        "y": 190,
+        "w": 240,
+        "rows": 1,
+        "ports": {
+          "usb": {
+            "side": "l",
+            "row": 0
+          }
+        }
+      },
+      "imac": {
+        "x": 60,
+        "y": 400,
+        "w": 200,
+        "rows": 2,
+        "ports": {
+          "tb-2": {
+            "side": "r",
+            "row": 0
+          },
+          "usbc-1": {
+            "side": "r",
+            "row": 1
+          }
+        },
+        "free": {
+          "side": "l",
+          "row": 0
+        }
+      },
+      "adapter-sabrent-25g": {
+        "x": 340,
+        "y": 400,
+        "w": 200,
+        "rows": 1,
+        "ports": {
+          "usbc": {
+            "side": "l",
+            "row": 0
+          },
+          "eth": {
+            "side": "r",
+            "row": 0
+          }
+        }
+      },
+      "audio-scarlett": {
+        "x": 340,
+        "y": 490,
+        "w": 200,
+        "rows": 1,
+        "ports": {
+          "usb": {
+            "side": "l",
+            "row": 0
+          }
+        }
+      },
+      "keyboard": {
+        "x": 1120,
+        "y": 300,
+        "w": 240,
+        "rows": 0,
+        "ports": {}
+      },
+      "trackpad": {
+        "x": 1120,
+        "y": 400,
+        "w": 240,
+        "rows": 0,
+        "ports": {}
+      },
+      "nas-ds923": {
+        "x": 60,
+        "y": 600,
+        "w": 200,
+        "rows": 1,
+        "ports": {
+          "lan-1": {
+            "side": "r",
+            "row": 0
+          }
+        },
+        "free": {
+          "side": "l",
+          "row": 0
+        }
+      },
+      "switch-netgear": {
+        "x": 660,
+        "y": 540,
+        "w": 260,
+        "rows": 4,
+        "ports": {
+          "p1": {
+            "side": "l",
+            "row": 0
+          },
+          "p2": {
+            "side": "l",
+            "row": 1
+          },
+          "p3": {
+            "side": "l",
+            "row": 2
+          },
+          "p4": {
+            "side": "l",
+            "row": 3
+          },
+          "p5": {
+            "side": "r",
+            "row": 0
+          }
+        },
+        "free": {
+          "side": "r",
+          "row": 2
+        }
+      },
+      "ont-fibre": {
+        "x": 60,
+        "y": 860,
+        "w": 200,
+        "rows": 1,
+        "ports": {
+          "lan-1": {
+            "side": "r",
+            "row": 0
+          },
+          "fibre": {
+            "side": "l",
+            "row": 0
+          }
+        }
+      },
+      "internet": {
+        "x": 60,
+        "y": 970,
+        "w": 200,
+        "rows": 0,
+        "ports": {}
+      },
+      "router-ax86": {
+        "x": 360,
+        "y": 860,
+        "w": 260,
+        "rows": 2,
+        "ports": {
+          "wan": {
+            "side": "l",
+            "row": 0
+          },
+          "lan-1": {
+            "side": "r",
+            "row": 0
+          },
+          "lan-3": {
+            "side": "r",
+            "row": 1
+          }
+        },
+        "free": {
+          "side": "l",
+          "row": 1
+        }
+      },
+      "bridge-dirigera": {
+        "x": 700,
+        "y": 860,
+        "w": 200,
+        "rows": 1,
+        "ports": {
+          "eth": {
+            "side": "l",
+            "row": 0
+          }
+        }
+      },
+      "node-ax55": {
+        "x": 980,
+        "y": 860,
+        "w": 240,
+        "rows": 2,
+        "ports": {
+          "lan-1": {
+            "side": "r",
+            "row": 0
+          },
+          "lan-2": {
+            "side": "r",
+            "row": 1
+          }
+        },
+        "free": {
+          "side": "l",
+          "row": 0
+        }
+      },
+      "tv-sony": {
+        "x": 1300,
+        "y": 820,
+        "w": 180,
+        "rows": 1,
+        "ports": {
+          "eth": {
+            "side": "l",
+            "row": 0
+          }
+        },
+        "free": {
+          "side": "r",
+          "row": 0
+        }
+      },
+      "streamer-appletv": {
+        "x": 1300,
+        "y": 930,
+        "w": 180,
+        "rows": 1,
+        "ports": {
+          "eth": {
+            "side": "l",
+            "row": 0
+          }
+        }
+      }
+    },
+    "plan": {
+      "x": 20,
+      "y": 1070,
+      "w": 700,
+      "h": 430,
+      "ox": 40,
+      "oy": 1106,
+      "rowH": 22,
+      "headH": 28,
+      "rooms": {
+        "lounge": {
+          "x": 0,
+          "y": 0,
+          "w": 300,
+          "h": 200
+        },
+        "diner": {
+          "x": 300,
+          "y": 0,
+          "w": 360,
+          "h": 140
+        },
+        "porch": {
+          "x": 300,
+          "y": 140,
+          "w": 150,
+          "h": 60
+        },
+        "utility": {
+          "x": 450,
+          "y": 140,
+          "w": 210,
+          "h": 60
+        },
+        "study": {
+          "x": 0,
+          "y": 200,
+          "w": 220,
+          "h": 180,
+          "note": "Wired devices are above"
+        },
+        "landing": {
+          "x": 220,
+          "y": 200,
+          "w": 180,
+          "h": 180
+        },
+        "guest": {
+          "x": 400,
+          "y": 200,
+          "w": 260,
+          "h": 180
+        }
+      },
+      "cards": {
+        "spares": {
+          "x": 1090,
+          "y": 540,
+          "w": 260
+        },
+        "unplaced": {
+          "x": 760,
+          "y": 1070,
+          "w": 320
+        },
+        "remote": {
+          "x": 1110,
+          "y": 1070,
+          "w": 320
+        }
+      },
+      "extra": {
+        "x": 760,
+        "y": 1320,
+        "w": 320
+      }
+    }
+  }
+}

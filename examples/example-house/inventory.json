@@ -1,0 +1,1770 @@
+{
+  "schema": 2,
+  "site": {
+    "name": "Example House",
+    "subnet": "192.0.2.0/24",
+    "gateway": "192.0.2.1",
+    "surveyedAt": "2026-09-14",
+    "layout": "An invented two-floor house used for the demo and the tests.",
+    "ssid": "ExampleNet"
+  },
+  "_evidence": "Invented sample data. live = probed; plan = drawn, not confirmed; reported = the resident said so. Never upgrade plan/reported to live without a probe.",
+  "zones": [
+    {
+      "id": "desk",
+      "name": "Desk",
+      "room": "study",
+      "note": "Study, on the desk"
+    },
+    {
+      "id": "rack",
+      "name": "Study shelf",
+      "room": "study",
+      "note": "Study, on the shelf by the window"
+    },
+    {
+      "id": "spares",
+      "name": "Spares box",
+      "room": "study",
+      "note": "Owned, not wired in"
+    },
+    {
+      "id": "study",
+      "name": "Study",
+      "room": "study"
+    },
+    {
+      "id": "lounge-tv",
+      "name": "Media wall",
+      "room": "lounge",
+      "note": "Lounge: TV, streamer, console and mesh node"
+    },
+    {
+      "id": "lounge",
+      "name": "Lounge",
+      "room": "lounge"
+    },
+    {
+      "id": "diner",
+      "name": "Kitchen-diner",
+      "room": "diner"
+    },
+    {
+      "id": "guest",
+      "name": "Guest room",
+      "room": "guest"
+    },
+    {
+      "id": "utility",
+      "name": "Utility room",
+      "room": "utility"
+    },
+    {
+      "id": "landing",
+      "name": "Landing",
+      "room": "landing"
+    },
+    {
+      "id": "porch",
+      "name": "Porch",
+      "room": "porch"
+    },
+    {
+      "id": "unplaced",
+      "name": "Unplaced",
+      "note": "Seen on the network; no room recorded"
+    },
+    {
+      "id": "outside",
+      "name": "Outside",
+      "note": "The provider's side"
+    }
+  ],
+  "devices": [
+    {
+      "id": "internet",
+      "name": "Internet",
+      "kind": "internet",
+      "vendor": "FibreCo",
+      "model": "FibreCo fibre internet",
+      "zone": "outside",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "line",
+          "label": "Fibre line",
+          "type": "fiber"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "ont-fibre",
+      "name": "FibreCo box",
+      "kind": "modem",
+      "vendor": "FibreCo",
+      "model": "Fibre terminal (model not confirmed; it is on the label)",
+      "zone": "utility",
+      "role": "Turns the fibre into Ethernet for the router.",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "198.51.100.1",
+          "medium": "ethernet",
+          "verified": "live"
+        }
+      ],
+      "ports": [
+        {
+          "id": "fibre",
+          "label": "Fibre in",
+          "type": "fiber"
+        },
+        {
+          "id": "lan-1",
+          "label": "LAN",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "ping",
+        "ip": "198.51.100.1"
+      }
+    },
+    {
+      "id": "router-ax86",
+      "name": "ASUS RT-AX86U (router)",
+      "kind": "router",
+      "vendor": "ASUS",
+      "model": "RT-AX86U",
+      "zone": "landing",
+      "role": "Main router and the primary mesh unit.",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.1",
+          "medium": "ethernet",
+          "linkSpeed": "1G",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:02"
+        }
+      ],
+      "ports": [
+        {
+          "id": "wan",
+          "label": "WAN 2.5G",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-1",
+          "label": "LAN 1",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-2",
+          "label": "LAN 2",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-3",
+          "label": "LAN 3",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-4",
+          "label": "LAN 4",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.1"
+      }
+    },
+    {
+      "id": "node-ax55",
+      "name": "ASUS RT-AX55 (mesh node)",
+      "kind": "access-point",
+      "vendor": "ASUS",
+      "model": "RT-AX55 (AiMesh node)",
+      "zone": "lounge-tv",
+      "role": "Second mesh unit; the TV and the streamer are cabled to it.",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.2",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:03"
+        }
+      ],
+      "ports": [
+        {
+          "id": "lan-1",
+          "label": "LAN 1",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-2",
+          "label": "LAN 2",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-3",
+          "label": "LAN 3",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.2"
+      }
+    },
+    {
+      "id": "bridge-dirigera",
+      "name": "DIRIGERA hub",
+      "kind": "bridge",
+      "vendor": "IKEA",
+      "model": "DIRIGERA smart home hub",
+      "zone": "landing",
+      "role": "Runs the blinds and the lights.",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.5",
+          "medium": "ethernet",
+          "linkSpeed": "100M",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:04"
+        }
+      ],
+      "ports": [
+        {
+          "id": "eth",
+          "label": "Ethernet",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "http",
+        "url": "http://192.0.2.5/"
+      }
+    },
+    {
+      "id": "switch-netgear",
+      "name": "Study switch",
+      "kind": "switch",
+      "vendor": "NETGEAR",
+      "model": "MS305 (5 x 2.5G, unmanaged)",
+      "zone": "rack",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "rj45"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "rj45"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "rj45"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "rj45"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "inferred",
+        "from": [
+          "l-nic-switch",
+          "l-switch-nas"
+        ]
+      }
+    },
+    {
+      "id": "nas-ds923",
+      "name": "StudyNAS",
+      "kind": "nas",
+      "vendor": "Synology",
+      "model": "DS923+ (4 bay)",
+      "zone": "rack",
+      "role": "File server and backups.",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.10",
+          "medium": "ethernet",
+          "linkSpeed": "1G",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:05"
+        }
+      ],
+      "ports": [
+        {
+          "id": "lan-1",
+          "label": "LAN 1",
+          "type": "rj45"
+        },
+        {
+          "id": "lan-2",
+          "label": "LAN 2",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "tcp",
+        "host": "StudyNAS",
+        "fallbackIps": [
+          "192.0.2.10"
+        ],
+        "tcp": 445
+      }
+    },
+    {
+      "id": "imac",
+      "name": "iMac",
+      "kind": "computer",
+      "vendor": "Apple",
+      "model": "iMac 24-inch (iMac21,1)",
+      "zone": "desk",
+      "role": "Runs this hub.",
+      "verified": "live",
+      "net": [
+        {
+          "if": "en6",
+          "via": "adapter-sabrent-25g",
+          "ip": "192.0.2.20",
+          "medium": "ethernet",
+          "linkSpeed": "2.5G",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:06"
+        },
+        {
+          "if": "en1",
+          "ip": "192.0.2.21",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:07",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -47,
+          "apBasis": "router client list, 2026-09-14"
+        },
+        {
+          "if": "tailscale",
+          "ip": "100.64.0.20",
+          "name": "example-imac",
+          "verified": "live"
+        }
+      ],
+      "ports": [
+        {
+          "id": "tb-1",
+          "label": "Thunderbolt (1)",
+          "type": "usb-c"
+        },
+        {
+          "id": "tb-2",
+          "label": "Thunderbolt (2)",
+          "type": "usb-c"
+        },
+        {
+          "id": "usbc-1",
+          "label": "USB-C (1)",
+          "type": "usb-c"
+        },
+        {
+          "id": "usbc-2",
+          "label": "USB-C (2)",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "self"
+      },
+      "facts": {
+        "chip": "Apple M1",
+        "memory": "16 GB"
+      },
+      "placement": {
+        "verified": "reported",
+        "basis": "The resident: on the study desk"
+      }
+    },
+    {
+      "id": "adapter-sabrent-25g",
+      "name": "Sabrent 2.5G adapter",
+      "kind": "adapter",
+      "vendor": "Sabrent",
+      "model": "USB-C to 2.5G Ethernet adapter",
+      "zone": "desk",
+      "verified": "live",
+      "net": [],
+      "ports": [
+        {
+          "id": "usbc",
+          "label": "USB-C",
+          "type": "usb-c"
+        },
+        {
+          "id": "eth",
+          "label": "2.5GbE",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "interface",
+        "if": "en6"
+      }
+    },
+    {
+      "id": "tower-pc",
+      "name": "Games PC",
+      "kind": "computer",
+      "vendor": "Custom build",
+      "model": "Desktop PC (Windows)",
+      "zone": "desk",
+      "role": "Games and video editing.",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.25",
+          "medium": "ethernet",
+          "linkSpeed": "2.5G",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:08"
+        }
+      ],
+      "ports": [
+        {
+          "id": "eth",
+          "label": "Ethernet",
+          "type": "rj45"
+        },
+        {
+          "id": "dp",
+          "label": "DisplayPort",
+          "type": "dp"
+        },
+        {
+          "id": "usb-1",
+          "label": "USB 1",
+          "type": "usb-a"
+        }
+      ],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.25"
+      }
+    },
+    {
+      "id": "laptop-work",
+      "name": "Work laptop",
+      "kind": "computer",
+      "vendor": "Apple",
+      "model": "MacBook Air (exact model not confirmed)",
+      "zone": "desk",
+      "role": "Employer-managed work laptop. Not ours to administer.",
+      "verified": "reported",
+      "net": [
+        {
+          "name": "WORK-L0042",
+          "ip": "192.0.2.31",
+          "medium": "ethernet",
+          "linkSpeed": "1G",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:09",
+          "via": "dock-caldigit"
+        },
+        {
+          "name": "WORK-L0042",
+          "ip": "192.0.2.30",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:0A",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -55,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [
+        {
+          "id": "usbc-1",
+          "label": "Thunderbolt",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "mdns",
+        "name": "WORK-L0042"
+      },
+      "constraints": [
+        "Managed device: the fix agent must never run commands on it or change its settings; advice only."
+      ]
+    },
+    {
+      "id": "dock-caldigit",
+      "name": "CalDigit dock",
+      "kind": "hub",
+      "vendor": "CalDigit",
+      "model": "TS4 Thunderbolt dock",
+      "zone": "desk",
+      "role": "The work laptop's single-cable dock.",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "host",
+          "label": "To laptop",
+          "type": "usb-c"
+        },
+        {
+          "id": "usba-1",
+          "label": "USB-A",
+          "type": "usb-a"
+        },
+        {
+          "id": "dp",
+          "label": "DisplayPort",
+          "type": "dp"
+        },
+        {
+          "id": "eth",
+          "label": "2.5GbE",
+          "type": "rj45"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "kvm-tesmart",
+      "name": "TESmart KVM",
+      "kind": "kvm",
+      "vendor": "TESmart",
+      "model": "2-port DisplayPort KVM",
+      "zone": "desk",
+      "role": "Shares one screen, the webcam and the keyboard dongle between the games PC and the work laptop.",
+      "verified": "live",
+      "net": [],
+      "ports": [
+        {
+          "id": "pc1-dp",
+          "label": "PC1 video in",
+          "type": "dp"
+        },
+        {
+          "id": "pc1-usb",
+          "label": "PC1 USB",
+          "type": "usb-b"
+        },
+        {
+          "id": "pc2-dp",
+          "label": "PC2 video in",
+          "type": "dp"
+        },
+        {
+          "id": "pc2-usb",
+          "label": "PC2 USB",
+          "type": "usb-b"
+        },
+        {
+          "id": "out",
+          "label": "Video out",
+          "type": "dp"
+        },
+        {
+          "id": "usb-1",
+          "label": "USB 1",
+          "type": "usb-a"
+        },
+        {
+          "id": "usb-2",
+          "label": "USB 2",
+          "type": "usb-a"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "monitor-dell",
+      "name": "Dell U3223QE",
+      "kind": "display",
+      "vendor": "Dell",
+      "model": "UltraSharp U3223QE 32-inch 4K",
+      "zone": "desk",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "dp-in",
+          "label": "DisplayPort",
+          "type": "dp"
+        },
+        {
+          "id": "hdmi-in",
+          "label": "HDMI",
+          "type": "hdmi"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "webcam-brio",
+      "name": "Brio webcam",
+      "kind": "camera",
+      "vendor": "Logitech",
+      "model": "Brio 4K",
+      "zone": "desk",
+      "verified": "live",
+      "net": [],
+      "ports": [
+        {
+          "id": "usb",
+          "label": "USB",
+          "type": "usb-a"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "audio-scarlett",
+      "name": "Scarlett interface",
+      "kind": "peripheral",
+      "vendor": "Focusrite",
+      "model": "Scarlett Solo",
+      "zone": "desk",
+      "verified": "live",
+      "net": [],
+      "ports": [
+        {
+          "id": "usb",
+          "label": "USB-C",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "usb",
+        "vendorId": "0x1235",
+        "productId": "0x8211"
+      }
+    },
+    {
+      "id": "keyboard",
+      "name": "Keychron K8 Pro",
+      "kind": "peripheral",
+      "vendor": "Keychron",
+      "model": "K8 Pro",
+      "zone": "desk",
+      "verified": "live",
+      "net": [
+        {
+          "medium": "bluetooth",
+          "mac": "02:00:5E:10:00:F1",
+          "host": "imac",
+          "connected": true,
+          "verified": "live"
+        }
+      ],
+      "ports": [
+        {
+          "id": "usb",
+          "label": "USB-C (charging)",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "bluetooth",
+        "mac": "02:00:5E:10:00:F1",
+        "name": "Keychron K8 Pro"
+      }
+    },
+    {
+      "id": "trackpad",
+      "name": "Magic Trackpad",
+      "kind": "peripheral",
+      "vendor": "Apple",
+      "model": "Magic Trackpad",
+      "zone": "desk",
+      "verified": "live",
+      "net": [
+        {
+          "medium": "bluetooth",
+          "mac": "02:00:5E:10:00:F2",
+          "host": "imac",
+          "connected": true,
+          "verified": "live"
+        }
+      ],
+      "ports": [
+        {
+          "id": "usb",
+          "label": "USB-C (charging)",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "bluetooth",
+        "mac": "02:00:5E:10:00:F2",
+        "name": "Magic Trackpad"
+      }
+    },
+    {
+      "id": "printer-brother",
+      "name": "Brother printer",
+      "kind": "printer",
+      "vendor": "Brother",
+      "model": "HL-L2350DW",
+      "zone": "study",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.72",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:0B",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -58,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.72"
+      }
+    },
+    {
+      "id": "speaker-study",
+      "name": "Study speaker",
+      "kind": "speaker",
+      "vendor": "Marshall",
+      "model": "Uxbridge Voice",
+      "zone": "study",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.52",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:0C",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -49,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "cast",
+        "ip": "192.0.2.52"
+      }
+    },
+    {
+      "id": "adapter-spare-5g",
+      "name": "Spare 5G adapter",
+      "kind": "adapter",
+      "vendor": "Sabrent",
+      "model": "USB-C to 5G Ethernet adapter",
+      "zone": "spares",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "usbc",
+          "label": "USB",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "adapter-anker",
+      "name": "Anker USB-C Ethernet adapter",
+      "kind": "adapter",
+      "vendor": "Anker",
+      "model": "USB-C to gigabit Ethernet",
+      "zone": "spares",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "usbc",
+          "label": "USB",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "webcam-old",
+      "name": "Old webcam",
+      "kind": "peripheral",
+      "vendor": "Logitech",
+      "model": "C920",
+      "zone": "spares",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "usbc",
+          "label": "USB",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "dock-spare",
+      "name": "Spare stand hub",
+      "kind": "hub",
+      "vendor": "Satechi",
+      "model": "Aluminium stand hub",
+      "zone": "spares",
+      "verified": "reported",
+      "net": [],
+      "ports": [
+        {
+          "id": "usbc",
+          "label": "USB",
+          "type": "usb-c"
+        }
+      ],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "tv-sony",
+      "name": "Lounge TV",
+      "kind": "tv",
+      "vendor": "Sony",
+      "model": "Bravia XR-55A80L",
+      "zone": "lounge-tv",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.40",
+          "medium": "ethernet",
+          "linkSpeed": "100M",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:0D"
+        }
+      ],
+      "ports": [
+        {
+          "id": "eth",
+          "label": "Ethernet",
+          "type": "rj45"
+        },
+        {
+          "id": "hdmi-1",
+          "label": "HDMI 1",
+          "type": "hdmi"
+        },
+        {
+          "id": "hdmi-2",
+          "label": "HDMI 2",
+          "type": "hdmi"
+        }
+      ],
+      "probe": {
+        "type": "cast",
+        "ip": "192.0.2.40"
+      }
+    },
+    {
+      "id": "streamer-appletv",
+      "name": "Apple TV",
+      "kind": "streamer",
+      "vendor": "Apple",
+      "model": "Apple TV 4K",
+      "zone": "lounge-tv",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.41",
+          "medium": "ethernet",
+          "linkSpeed": "1G",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:0E"
+        }
+      ],
+      "ports": [
+        {
+          "id": "eth",
+          "label": "Ethernet",
+          "type": "rj45"
+        },
+        {
+          "id": "hdmi",
+          "label": "HDMI",
+          "type": "hdmi"
+        }
+      ],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.41"
+      }
+    },
+    {
+      "id": "console-switch",
+      "name": "Nintendo Switch",
+      "kind": "console",
+      "vendor": "Nintendo",
+      "model": "Switch OLED",
+      "zone": "lounge-tv",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.42",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:0F",
+          "ssid": "ExampleNet",
+          "ap": "node-ax55",
+          "band": "5 GHz",
+          "rssi": -44,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [
+        {
+          "id": "hdmi",
+          "label": "Dock HDMI",
+          "type": "hdmi"
+        }
+      ],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.42"
+      }
+    },
+    {
+      "id": "speaker-lounge",
+      "name": "Lounge speaker",
+      "kind": "speaker",
+      "vendor": "Sony",
+      "model": "SRS-RA3000",
+      "zone": "lounge",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.50",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:10",
+          "ssid": "ExampleNet",
+          "ap": "node-ax55",
+          "band": "5 GHz",
+          "rssi": -49,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "cast",
+        "ip": "192.0.2.50"
+      }
+    },
+    {
+      "id": "speaker-diner",
+      "name": "Kitchen speaker",
+      "kind": "speaker",
+      "vendor": "Google",
+      "model": "Nest Mini",
+      "zone": "diner",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.51",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:11",
+          "ssid": "ExampleNet",
+          "ap": "node-ax55",
+          "band": "5 GHz",
+          "rssi": -50,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "cast",
+        "ip": "192.0.2.51"
+      }
+    },
+    {
+      "id": "speaker-guest",
+      "name": "Guest room speaker",
+      "kind": "speaker",
+      "vendor": "Google",
+      "model": "Nest Mini",
+      "zone": "guest",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.53",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:12",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -52,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "cast",
+        "ip": "192.0.2.53"
+      }
+    },
+    {
+      "id": "cam-porch",
+      "name": "Porch camera",
+      "kind": "camera",
+      "vendor": "TP-Link",
+      "model": "Tapo C320WS",
+      "zone": "porch",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.60",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:13",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "2.4 GHz",
+          "rssi": -63,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.60"
+      }
+    },
+    {
+      "id": "cam-garden",
+      "name": "Garden camera",
+      "kind": "camera",
+      "vendor": "Reolink",
+      "model": "Argus 3 Pro",
+      "zone": "porch",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.61",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:14",
+          "ssid": "ExampleNet",
+          "ap": "node-ax55",
+          "band": "2.4 GHz",
+          "rssi": -68,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.61"
+      }
+    },
+    {
+      "id": "vacuum-roborock",
+      "name": "Robot vacuum",
+      "kind": "vacuum",
+      "vendor": "Roborock",
+      "model": "Q Revo",
+      "zone": "landing",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.70",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:15",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "2.4 GHz",
+          "rssi": -50,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.70"
+      }
+    },
+    {
+      "id": "washer-lg",
+      "name": "Washing machine",
+      "kind": "appliance",
+      "vendor": "LG",
+      "model": "ThinQ washer (model not confirmed)",
+      "zone": "utility",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.71",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:16",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "2.4 GHz",
+          "rssi": -66,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.71"
+      }
+    },
+    {
+      "id": "laptop-home",
+      "name": "Home laptop",
+      "kind": "computer",
+      "vendor": "Lenovo",
+      "model": "ThinkPad X1 Carbon",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.80",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:17",
+          "ssid": "ExampleNet",
+          "ap": "node-ax55",
+          "band": "5 GHz",
+          "rssi": -51,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.80"
+      }
+    },
+    {
+      "id": "phone-resident",
+      "name": "Resident phone",
+      "kind": "phone",
+      "vendor": "Google",
+      "model": "Pixel 8",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "if": "tailscale",
+          "ip": "100.64.0.21",
+          "name": "example-phone",
+          "verified": "live"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "phone-housemate",
+      "name": "Housemate phone",
+      "kind": "phone",
+      "vendor": "Samsung",
+      "model": "Galaxy S23",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.82",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "02:00:5E:10:00:18",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -53,
+          "apBasis": "router client list, 2026-09-14",
+          "randomizedMac": true
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "watch-resident",
+      "name": "Garmin watch",
+      "kind": "wearable",
+      "vendor": "Garmin",
+      "model": "Venu 3",
+      "zone": "unplaced",
+      "verified": "reported",
+      "net": [
+        {
+          "medium": "bluetooth",
+          "mac": "02:00:5E:10:00:1A",
+          "verified": "reported"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "headphones-sony",
+      "name": "Sony headphones",
+      "kind": "headphones",
+      "vendor": "Sony",
+      "model": "WH-1000XM5",
+      "zone": "unplaced",
+      "verified": "reported",
+      "net": [
+        {
+          "medium": "bluetooth",
+          "mac": "02:00:5E:10:00:F3",
+          "host": "imac",
+          "connected": false,
+          "verified": "reported"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "bluetooth",
+        "mac": "02:00:5E:10:00:F3",
+        "name": "WH-1000XM5"
+      }
+    },
+    {
+      "id": "unknown-esp-134",
+      "name": "Unidentified Espressif gadget",
+      "kind": "unknown",
+      "vendor": "",
+      "model": "Something built on an Espressif chip; product not identified",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.134",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:1B",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -56,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.134"
+      }
+    },
+    {
+      "id": "unknown-wlan0",
+      "name": "Unidentified gadget (wlan0)",
+      "kind": "unknown",
+      "vendor": "",
+      "model": "A small embedded device; the product is not identified",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.135",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:1C",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -60,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.135"
+      }
+    },
+    {
+      "id": "unknown-mac-140",
+      "name": "Unidentified Mac (.140)",
+      "kind": "unknown",
+      "vendor": "Apple",
+      "model": "Some Mac; model not read",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.140",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:1D",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -60,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.140"
+      }
+    },
+    {
+      "id": "unknown-android-141",
+      "name": "Unidentified Android (.141)",
+      "kind": "unknown",
+      "vendor": "",
+      "model": "An Android phone or tablet, model not known",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.141",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:1E",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -59,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.141"
+      }
+    },
+    {
+      "id": "unknown-pi-142",
+      "name": "Unidentified device (raspberrypi)",
+      "kind": "unknown",
+      "vendor": "Raspberry Pi",
+      "model": "A Raspberry Pi; what it runs is not known",
+      "zone": "unplaced",
+      "verified": "live",
+      "net": [
+        {
+          "ip": "192.0.2.142",
+          "medium": "wifi",
+          "verified": "live",
+          "mac": "00:00:5E:00:53:1F",
+          "ssid": "ExampleNet",
+          "ap": "router-ax86",
+          "band": "5 GHz",
+          "rssi": -58,
+          "apBasis": "router client list, 2026-09-14"
+        }
+      ],
+      "ports": [],
+      "probe": {
+        "type": "ping",
+        "ip": "192.0.2.142"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l-imac-adapter",
+      "from": "imac:tb-2",
+      "to": "adapter-sabrent-25g:usbc",
+      "cable": "usb-c",
+      "carries": [
+        "network"
+      ],
+      "verified": "live",
+      "evidence": "The adapter enumerates on the iMac.",
+      "speed": "5 Gb/s USB"
+    },
+    {
+      "id": "l-internet-ont",
+      "from": "internet:line",
+      "to": "ont-fibre:fibre",
+      "cable": "fiber",
+      "carries": [
+        "network"
+      ],
+      "verified": "reported",
+      "evidence": "The fibre comes in through the utility room wall."
+    },
+    {
+      "id": "l-ont-router",
+      "from": "ont-fibre:lan-1",
+      "to": "router-ax86:wan",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "live",
+      "evidence": "The router's WAN port is up with a public route.",
+      "speed": "1G"
+    },
+    {
+      "id": "l-router-switch",
+      "from": "router-ax86:lan-1",
+      "to": "switch-netgear:p5",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "plan",
+      "evidence": "Runs under the landing floor to the study; drawn, not traced.",
+      "speed": "2.5G"
+    },
+    {
+      "id": "l-router-bridge",
+      "from": "router-ax86:lan-3",
+      "to": "bridge-dirigera:eth",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "reported",
+      "evidence": "The resident: the white hub next to the router."
+    },
+    {
+      "id": "l-mesh",
+      "from": "router-ax86",
+      "to": "node-ax55",
+      "cable": "mesh",
+      "carries": [
+        "network"
+      ],
+      "verified": "live",
+      "evidence": "The router lists the node on its 5 GHz backhaul."
+    },
+    {
+      "id": "l-node-tv",
+      "from": "node-ax55:lan-1",
+      "to": "tv-sony:eth",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "live",
+      "evidence": "The node lists the TV as a wired client.",
+      "speed": "100M"
+    },
+    {
+      "id": "l-node-appletv",
+      "from": "node-ax55:lan-2",
+      "to": "streamer-appletv:eth",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "live",
+      "evidence": "The node lists the streamer as a wired client.",
+      "speed": "1G"
+    },
+    {
+      "id": "l-switch-nas",
+      "from": "switch-netgear:p1",
+      "to": "nas-ds923:lan-1",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "plan",
+      "evidence": "The NAS answers on SMB; the switch port is from the drawing.",
+      "speed": "1G"
+    },
+    {
+      "id": "l-nic-switch",
+      "from": "adapter-sabrent-25g:eth",
+      "to": "switch-netgear:p2",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "live",
+      "evidence": "en6 negotiates 2500Base-T full duplex.",
+      "speed": "2.5G"
+    },
+    {
+      "id": "l-tower-switch",
+      "from": "tower-pc:eth",
+      "to": "switch-netgear:p3",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "plan",
+      "evidence": "Drawn, not traced.",
+      "speed": "2.5G"
+    },
+    {
+      "id": "l-dock-switch",
+      "from": "dock-caldigit:eth",
+      "to": "switch-netgear:p4",
+      "cable": "ethernet",
+      "carries": [
+        "network"
+      ],
+      "verified": "plan",
+      "evidence": "Drawn, not traced.",
+      "speed": "2.5G"
+    },
+    {
+      "id": "l-imac-audio",
+      "from": "imac:usbc-1",
+      "to": "audio-scarlett:usb",
+      "cable": "usb",
+      "carries": [
+        "usb"
+      ],
+      "verified": "live",
+      "evidence": "Enumerates on the iMac's USB tree."
+    },
+    {
+      "id": "l-tower-kvm",
+      "from": "tower-pc:dp",
+      "to": "kvm-tesmart:pc1-dp",
+      "cable": "dp",
+      "carries": [
+        "video"
+      ],
+      "verified": "plan",
+      "evidence": "Drawn, not traced.",
+      "kvmInput": "pc1"
+    },
+    {
+      "id": "l-tower-kvm-usb",
+      "from": "tower-pc:usb-1",
+      "to": "kvm-tesmart:pc1-usb",
+      "cable": "usb",
+      "carries": [
+        "usb"
+      ],
+      "verified": "plan",
+      "evidence": "Drawn, not traced."
+    },
+    {
+      "id": "l-laptop-dock",
+      "from": "laptop-work:usbc-1",
+      "to": "dock-caldigit:host",
+      "cable": "thunderbolt",
+      "carries": [
+        "video",
+        "usb",
+        "network",
+        "power"
+      ],
+      "verified": "reported",
+      "evidence": "The resident: one cable to the laptop."
+    },
+    {
+      "id": "l-dock-kvm-dp",
+      "from": "dock-caldigit:dp",
+      "to": "kvm-tesmart:pc2-dp",
+      "cable": "dp",
+      "carries": [
+        "video"
+      ],
+      "verified": "plan",
+      "evidence": "Drawn, not traced.",
+      "kvmInput": "pc2"
+    },
+    {
+      "id": "l-dock-kvm-usb",
+      "from": "dock-caldigit:usba-1",
+      "to": "kvm-tesmart:pc2-usb",
+      "cable": "usb",
+      "carries": [
+        "usb"
+      ],
+      "verified": "plan",
+      "evidence": "Drawn, not traced."
+    },
+    {
+      "id": "l-kvm-screen",
+      "from": "kvm-tesmart:out",
+      "to": "monitor-dell:dp-in",
+      "cable": "dp",
+      "carries": [
+        "video"
+      ],
+      "verified": "reported",
+      "evidence": "The resident traced the cable.",
+      "label": "DisplayPort 4K60"
+    },
+    {
+      "id": "l-kvm-webcam",
+      "from": "kvm-tesmart:usb-1",
+      "to": "webcam-brio:usb",
+      "cable": "usb",
+      "carries": [
+        "usb"
+      ],
+      "verified": "reported",
+      "evidence": "The resident traced the cable."
+    },
+    {
+      "id": "l-bt-keyboard",
+      "from": "keyboard",
+      "to": "imac",
+      "cable": "bluetooth",
+      "carries": [
+        "usb"
+      ],
+      "verified": "live",
+      "evidence": "Listed as connected on the iMac."
+    },
+    {
+      "id": "l-bt-headphones-sony",
+      "from": "headphones-sony",
+      "to": "imac",
+      "cable": "bluetooth",
+      "carries": [
+        "audio"
+      ],
+      "verified": "reported",
+      "evidence": "Paired with the iMac."
+    },
+    {
+      "id": "l-bt-trackpad",
+      "from": "trackpad",
+      "to": "imac",
+      "cable": "bluetooth",
+      "carries": [
+        "usb"
+      ],
+      "verified": "live",
+      "evidence": "Listed as connected on the iMac."
+    }
+  ],
+  "wireless": {
+    "note": "Which unit each Wi-Fi device uses is on its net entry.",
+    "ssidKnown": true,
+    "ssid": "ExampleNet",
+    "backhaul": "radio, 5 GHz, -55 dBm",
+    "aps": {}
+  },
+  "openQuestions": [
+    {
+      "id": "q-ont-model",
+      "text": "What model is printed on the FibreCo box in the utility room?",
+      "devices": [
+        "ont-fibre"
+      ]
+    },
+    {
+      "id": "q-work-laptop",
+      "text": "Which MacBook Air is the work laptop? Apple menu, About This Mac.",
+      "devices": [
+        "laptop-work"
+      ]
+    },
+    {
+      "id": "q-mac-140",
+      "text": "Whose is the Mac at 192.0.2.140? On that Mac, System Settings, Wi-Fi, Details shows the address.",
+      "devices": [
+        "unknown-mac-140"
+      ]
+    },
+    {
+      "id": "q-esp-134",
+      "text": "Which gadget uses an Espressif chip? Unplug suspects one at a time and rescan.",
+      "devices": [
+        "unknown-esp-134"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "study",
+      "name": "Study"
+    },
+    {
+      "id": "landing",
+      "name": "Landing"
+    },
+    {
+      "id": "lounge",
+      "name": "Lounge"
+    },
+    {
+      "id": "diner",
+      "name": "Kitchen-diner"
+    },
+    {
+      "id": "guest",
+      "name": "Guest Room"
+    },
+    {
+      "id": "utility",
+      "name": "Utility Room"
+    },
+    {
+      "id": "porch",
+      "name": "Porch"
+    }
+  ],
+  "router": {
+    "readAt": "2026-09-14",
+    "blocked": [
+      {
+        "mac": "02:00:5E:10:00:E1",
+        "name": "android-dhcp-13",
+        "randomizedMac": true,
+        "note": "An Android device, by the name it sent. Not in the router's current client list."
+      }
+    ]
+  }
+}

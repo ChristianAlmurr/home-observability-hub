@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "home": {
+    "name": "Example House",
+    "owner": "Resident"
+  },
+  "network": {
+    "subnet": "192.0.2.0/24",
+    "gateway": "192.0.2.1",
+    "extraNets": [
+      "198.51.100.1/32"
+    ]
+  },
+  "router": {
+    "type": "none",
+    "deviceId": "router-ax86",
+    "writes": false
+  },
+  "host": {
+    "deviceId": "imac"
+  },
+  "protected": [
+    "switch-netgear"
+  ],
+  "handsOff": [
+    {
+      "id": "laptop-work",
+      "ips": [
+        "192.0.2.30",
+        "192.0.2.31"
+      ],
+      "names": [],
+      "why": "a managed work laptop: advice only"
+    }
+  ],
+  "secretDirs": [
+    "~/.ssh",
+    "~/.aws"
+  ]
+}

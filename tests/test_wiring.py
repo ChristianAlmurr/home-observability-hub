@@ -108,6 +108,32 @@ class Wiring(unittest.TestCase):
         self.assertEqual(link(out, "l-tower-kvm")["from"], "imac:tb-2")
         self.assertFalse(link(out, "l-tower-kvm")["observed"]["present"])
 
+    def test_hub_chip_inside_another_device_is_not_the_kvm(self):
+        # The KVM's hub chip id (0bda:5411) turns up three hubs deep inside something else: that is the other
+        # device's own hub, so the KVM is not here and keeps only its last place, marked gone.
+        st = fresh()
+        wiring.update_host(st, INV, "imac", MINI, "local")
+        tree = [{"vendorId": "2095", "productId": "2001", "name": "USB2.0 Hub", "parent": None},
+                {"vendorId": "2109", "productId": "2822", "name": "USB2.0 Hub", "parent": 0},
+                {"vendorId": "0bda", "productId": "5411", "name": "USB2.1 Hub", "parent": 1},
+                {"vendorId": "0bda", "productId": "0411", "name": "USB3.1 Hub", "parent": 1}]
+        obs = {"ports": [{"type": "usb-c", "n": 1, "active": True, "usb": [tree[0]]}], "usb": tree}
+        new = wiring.update_host(st, INV, "imac", obs, "local")
+        self.assertFalse(new["attach"]["kvm"]["present"])
+        self.assertEqual(new["attach"]["usb-0bda-5411"]["parent"], "usb-2109-2822")
+        self.assertNotIn("kvm", st.get("learned") or {})
+
+    def test_hub_chip_under_the_device_the_inventory_names_is_recognised(self):
+        inv = dict(INV, links=INV["links"] + [{"id": "l-dock-kvm-usb", "from": "dock:usba-1", "to": "kvm:pc1", "cable": "usb"}])
+        st = fresh()
+        st["learned"] = {"dock": [["2109", "0817"]]}
+        tree = [{"vendorId": "2109", "productId": "0817", "name": "USB3.0 Hub", "parent": None},
+                {"vendorId": "0bda", "productId": "5411", "name": "USB2.1 Hub", "parent": 0}]
+        obs = {"ports": [{"type": "usb-c", "n": 1, "active": True, "usb": [tree[0]]}], "usb": tree}
+        new = wiring.update_host(st, inv, "imac", obs, "local")
+        self.assertEqual(new["attach"]["kvm"]["parent"], "dock")
+        self.assertTrue(new["attach"]["kvm"]["present"])
+
     def test_report_is_cut_down(self):
         import reporters
         c = reporters.clean({"a" * 100: "x" * 500, "l": list(range(500)), "deep": {"a": {"b": {"c": {"d": {"e": {"f": 1}}}}}}, "o": object()})

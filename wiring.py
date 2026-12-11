@@ -150,6 +150,21 @@ def read_host(inv, host_id, obs, learned=None):
     resolved = {}       # index in usb -> device id (or None for built-in)
     dyn = {}
 
+    def hub_placed(i, did):
+        """A hub's USB id is the id of the hub chip (Genesys, VIA, Terminus...), and the same chip sits in many
+        docks, KVMs and screens. So it names an inventory device only where that device can be: straight on this
+        computer, or under a device the inventory says it is plugged into. Under anything else it is that other
+        device's own hub, and the inventory device is not here."""
+        par = usb[i].get("parent")
+        while par is not None and usb[par].get("builtIn"):
+            par = usb[par].get("parent")
+        if par is None:
+            return True
+        pd = resolve(par)
+        if pd is None or pd == did or pd == host_id:
+            return True
+        return any({parse_end(l.get("from"))[0], parse_end(l.get("to"))[0]} == {did, pd} for l in inv.get("links") or [])
+
     def resolve(i):
         if i in resolved:
             return resolved[i]
@@ -160,6 +175,8 @@ def read_host(inv, host_id, obs, learned=None):
             return None
         did = idx.get(key)
         is_hub = "hub" in (u.get("name") or "").lower()
+        if did is not None and is_hub and not hub_placed(i, did):
+            did = None
         if did is None and is_hub:
             # the other half of a hub the inventory knows (USB 2 and USB 3 halves have different ids)
             for j, v in enumerate(usb):
@@ -168,7 +185,7 @@ def read_host(inv, host_id, obs, learned=None):
                 if u.get("parent") is None and have_ports and where.get((_hex(v.get("vendorId")), _hex(v.get("productId")))) is not where.get(key):
                     continue
                 sib = idx.get((_hex(v.get("vendorId")), _hex(v.get("productId"))))
-                if sib:
+                if sib and hub_placed(i, sib):
                     did = sib
                     break
         if did is None and is_hub and u.get("parent") is None:

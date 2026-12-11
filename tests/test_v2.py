@@ -868,10 +868,17 @@ class TestHubApi(T.Base):
         self.assertEqual(self.act("laptop-home", "identify", {"zone": "the moon"})[0], 400)
         self.assertEqual(self.act("laptop-home", "identify", {})[0], 400)
         self.assertEqual(self.act("laptop-home", "identify", {"kind": "Not A Kind!"})[0], 400)
+        other = next(x["id"] for x in now["devices"] if x["id"] != "laptop-home")
+        cur = load(T.INV)
+        cur["openQuestions"] = [{"id": "q-alone", "text": "a", "devices": ["laptop-home"]},
+                                {"id": "q-shared", "text": "b", "devices": [other, "laptop-home"]}]
+        with open(T.INV, "w") as f:
+            json.dump(cur, f)
         s, d = self.act("laptop-home", "forget")
         self.assertEqual(s, 200, d)
         now = load(T.INV)
         self.assertFalse([x for x in now["devices"] if x["id"] == "laptop-home"])
+        self.assertEqual(now["openQuestions"], [{"id": "q-shared", "text": "b", "devices": [other]}])   # no question names a removed device
         self.assertEqual(self.get("/api/device/laptop-home")[0], 404)
         self.assertEqual(len(now["devices"]), len(before["devices"]) - 1)
         s, evs = self.get("/api/events?limit=50")

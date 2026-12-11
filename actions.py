@@ -286,6 +286,16 @@ def do_forget(ctx, dev, inv, params):
                 raise ActionError(404, "no such device")
             gone = [l["id"] for l in raw.get("links") or [] if did in (C.parse_end(l.get("from"))[0], C.parse_end(l.get("to"))[0])]
             raw["links"] = [l for l in raw.get("links") or [] if l["id"] not in gone]
+            # open questions may name only devices that exist; one about this device alone goes with it
+            if "openQuestions" in raw:
+                qs = []
+                for q in raw.get("openQuestions") or []:
+                    if isinstance(q, dict) and did in (q.get("devices") or []):
+                        q["devices"] = [x for x in q["devices"] if x != did]
+                        if not q["devices"]:
+                            continue
+                    qs.append(q)
+                raw["openQuestions"] = qs
             return gone
         gone, backup = _write_inventory(mutate)
         res = {"removed": did, "removedLinks": gone, "backup": os.path.basename(backup) if backup else None}
